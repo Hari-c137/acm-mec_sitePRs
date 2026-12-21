@@ -3,7 +3,9 @@ import Container from "../components/ui/Container";
 import BlogPostCard from "../components/shared/BlogPostCard";
 
 export default function Blog() {
-  const publishedPosts = posts.filter((p) => p.status === "published").sort((a, b) => new Date(b.date) - new Date(a.date));
+  const publishedPosts = posts
+    .filter((p) => p.status === "published")
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
 
   return (
     <section className="py-16 md:py-24">

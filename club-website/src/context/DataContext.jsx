@@ -2,20 +2,23 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { siteConfig as initialSiteConfig } from "../data/siteConfig";
 import { events as initialEvents } from "../data/events";
 import { team as initialTeam } from "../data/team";
+import { posts as initialPosts } from "../data/posts";
 
 const DataContext = createContext(null);
 
 const STORAGE_KEYS = {
-  DATA_SIGNATURE: "acm_data_signature_v1",
-  SITE_CONFIG: "acm_site_config_v1",
-  EVENTS: "acm_events_v1",
-  TEAM: "acm_team_v1",
+  DATA_SIGNATURE: "acm_data_signature_v2",
+  SITE_CONFIG: "acm_site_config_v2",
+  EVENTS: "acm_events_v2",
+  TEAM: "acm_team_v2",
+  POSTS: "acm_posts_v2",
 };
 
 const sourceDataSignature = JSON.stringify({
   siteConfig: initialSiteConfig,
   events: initialEvents,
   team: initialTeam,
+  posts: initialPosts,
 });
 
 function sourceDataChanged() {
@@ -29,7 +32,6 @@ function sourceDataChanged() {
 
 function getStoredOrDefault(key, defaultValue, shouldUseDefaults) {
   if (shouldUseDefaults) return defaultValue;
-
   try {
     const item = localStorage.getItem(key);
     return item ? JSON.parse(item) : defaultValue;
@@ -42,16 +44,18 @@ function getStoredOrDefault(key, defaultValue, shouldUseDefaults) {
 export function DataProvider({ children }) {
   const [sourceHasChanged] = useState(sourceDataChanged);
   const [siteConfig, setSiteConfig] = useState(() =>
-    getStoredOrDefault(STORAGE_KEYS.SITE_CONFIG, initialSiteConfig, sourceHasChanged)
+    getStoredOrDefault(STORAGE_KEYS.SITE_CONFIG, initialSiteConfig, sourceHasChanged),
   );
   const [events, setEvents] = useState(() =>
-    getStoredOrDefault(STORAGE_KEYS.EVENTS, initialEvents, sourceHasChanged)
+    getStoredOrDefault(STORAGE_KEYS.EVENTS, initialEvents, sourceHasChanged),
   );
   const [team, setTeam] = useState(() =>
-    getStoredOrDefault(STORAGE_KEYS.TEAM, initialTeam, sourceHasChanged)
+    getStoredOrDefault(STORAGE_KEYS.TEAM, initialTeam, sourceHasChanged),
+  );
+  const [posts, setPosts] = useState(() =>
+    getStoredOrDefault(STORAGE_KEYS.POSTS, initialPosts, sourceHasChanged),
   );
 
-  // Keep browser edits, but refresh them when the source data files change.
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.DATA_SIGNATURE, sourceDataSignature);
@@ -77,36 +81,37 @@ export function DataProvider({ children }) {
     }
   }, [team]);
 
-  // ── Events CRUD ──
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(posts));
+    } catch (e) {
+      console.error("Failed to save posts to localStorage:", e);
+    }
+  }, [posts]);
+
   const addEvent = (newEvent) => {
     setEvents((prev) => [newEvent, ...prev]);
   };
-
   const updateEvent = (id, updatedEvent) => {
     setEvents((prev) =>
-      prev.map((e) => (e.id === id ? { ...e, ...updatedEvent } : e))
+      prev.map((e) => (e.id === id ? { ...e, ...updatedEvent } : e)),
     );
   };
-
   const deleteEvent = (id) => {
     setEvents((prev) => prev.filter((e) => e.id !== id));
   };
 
-  // ── Team CRUD ──
   const addTeamMember = (newMember) => {
     setTeam((prev) => [...prev, newMember]);
   };
-
   const updateTeamMember = (id, updatedMember) => {
     setTeam((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, ...updatedMember } : m))
+      prev.map((m) => (m.id === id ? { ...m, ...updatedMember } : m)),
     );
   };
-
   const deleteTeamMember = (id) => {
     setTeam((prev) => prev.filter((m) => m.id !== id));
   };
-
   const moveTeamMember = (index, direction) => {
     setTeam((prev) => {
       const targetIndex = direction === "up" ? index - 1 : index + 1;
@@ -118,7 +123,18 @@ export function DataProvider({ children }) {
     });
   };
 
-  // ── Site Config Update ──
+  const addPost = (newPost) => {
+    setPosts((prev) => [newPost, ...prev]);
+  };
+  const updatePost = (id, updatedPost) => {
+    setPosts((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, ...updatedPost } : p)),
+    );
+  };
+  const deletePost = (id) => {
+    setPosts((prev) => prev.filter((p) => p.id !== id));
+  };
+
   const updateSiteConfig = (newConfig) => {
     setSiteConfig((prev) => ({
       ...prev,
@@ -134,10 +150,12 @@ export function DataProvider({ children }) {
     setSiteConfig(initialSiteConfig);
     setEvents(initialEvents);
     setTeam(initialTeam);
+    setPosts(initialPosts);
     try {
       localStorage.removeItem(STORAGE_KEYS.SITE_CONFIG);
       localStorage.removeItem(STORAGE_KEYS.EVENTS);
       localStorage.removeItem(STORAGE_KEYS.TEAM);
+      localStorage.removeItem(STORAGE_KEYS.POSTS);
       localStorage.setItem(STORAGE_KEYS.DATA_SIGNATURE, sourceDataSignature);
     } catch (e) {
       console.error("Error clearing localStorage:", e);
@@ -150,6 +168,7 @@ export function DataProvider({ children }) {
         siteConfig,
         events,
         team,
+        posts,
         addEvent,
         updateEvent,
         deleteEvent,
@@ -157,6 +176,9 @@ export function DataProvider({ children }) {
         updateTeamMember,
         deleteTeamMember,
         moveTeamMember,
+        addPost,
+        updatePost,
+        deletePost,
         updateSiteConfig,
         reloadSourceData,
       }}

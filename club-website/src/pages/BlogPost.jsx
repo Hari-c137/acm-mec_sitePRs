@@ -28,9 +28,9 @@ export default function BlogPost() {
             </p>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-1.5 font-body text-sm text-ink-muted hover:text-indigo transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-indigo focus:ring-offset-1 rounded mb-8 group"
+              className="inline-flex items-center gap-1.5 font-body text-sm text-ink-muted hover:text-accent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 rounded mb-8 group"
             >
-              <ArrowLeft size={14} aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform duration-150" />
+              <ArrowLeft size={14} aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform duration-200" />
               Back to Blog
             </Link>
           </div>
@@ -44,15 +44,15 @@ export default function BlogPost() {
       <Container>
         <Link
           to="/blog"
-          className="inline-flex items-center gap-1.5 font-body text-sm text-ink-muted hover:text-indigo transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-indigo focus:ring-offset-1 rounded mb-8 group"
+          className="inline-flex items-center gap-1.5 font-body text-sm text-ink-muted hover:text-accent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 rounded mb-8 group"
         >
-          <ArrowLeft size={14} aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform duration-150" />
+          <ArrowLeft size={14} aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform duration-200" />
           Back to Blog
         </Link>
 
         <div className="max-w-2xl">
           {post.coverImage && (
-            <div className="mb-6 rounded-md overflow-hidden border border-rule bg-paper-raised/50">
+            <div className="mb-8 rounded-xl overflow-hidden border border-rule bg-bg-surface">
               <img
                 src={post.coverImage}
                 alt={post.alt || post.title}
@@ -62,7 +62,7 @@ export default function BlogPost() {
             </div>
           )}
           <StatusMeta id={post.id} status={post.status} />
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-ink tracking-tight leading-tight mb-6">
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-ink tracking-tight leading-tight mb-8">
             {post.title}
           </h1>
           <div className="flex items-center gap-2 font-mono text-xs text-ink-muted mb-8">
@@ -71,13 +71,15 @@ export default function BlogPost() {
             <span>{formatDate(post.date)}</span>
           </div>
           {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mb-8">
+            <div className="flex flex-wrap gap-2 mb-8">
               {post.tags.map((tag) => (
-                <Badge key={tag}>{tag}</Badge>
+                <Badge key={tag} variant="muted">
+                  {tag}
+                </Badge>
               ))}
             </div>
           )}
-          <div className="prose prose-neutral max-w-none font-body text-ink leading-relaxed">
+          <div className="prose prose-invert max-w-none font-body text-ink leading-relaxed">
             <ReactMarkdown>{post.content}</ReactMarkdown>
           </div>
         </div>

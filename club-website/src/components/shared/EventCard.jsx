@@ -1,65 +1,51 @@
 import { Link } from "react-router";
-import { MapPin, Clock, ArrowRight } from "lucide-react";
-import Card from "../ui/Card";
-import StatusMeta from "../ui/StatusMeta";
-import Badge from "../ui/Badge";
+import { Clock, MapPin, Sparkles } from "lucide-react";
 import { formatDate } from "../../utils/dates";
+import Badge from "../ui/Badge";
+import StatusMeta from "../ui/StatusMeta";
 
-/**
- * EventCard — displays a summary of an event with commit-log meta.
- * Uses timezone-safe formatDate utility (no UTC shift).
- */
 export default function EventCard({ event }) {
-  const { id, title, date, time, location, status, description, tags } = event;
-
-  const formattedDate = formatDate(date, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  const { title, date, time, location, status, tags, description, id } = event;
+  const formattedDate = formatDate(date, { weekday: "short", month: "short", day: "numeric" });
 
   return (
-    <Card className="flex flex-col h-full">
-      <StatusMeta id={id} status={status} />
-
-      <h3 className="text-xl font-display font-semibold text-ink mb-3 leading-snug">
-        {title}
-      </h3>
-
-      <div className="flex flex-col gap-1 mb-4">
-        <p className="flex items-center gap-1.5 font-mono text-sm text-ink-muted">
-          <Clock size={13} aria-hidden="true" />
-          {formattedDate} · {time}
-        </p>
-        <p className="flex items-center gap-1.5 font-mono text-sm text-ink-muted">
-          <MapPin size={13} aria-hidden="true" />
-          {location}
-        </p>
-      </div>
-
-      <p className="text-base font-body text-ink-muted leading-relaxed mb-4 flex-1">
-        {description}
-      </p>
-
-      {tags && tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {tags.map((tag) => (
-            <Badge key={tag}>{tag}</Badge>
-          ))}
+    <article className="border border-rule rounded-xl card-lift p-6 group overflow-hidden relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-bg/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="relative z-10">
+        <StatusMeta id={id} status={status} />
+        <h3 className="text-xl md:text-2xl font-display font-bold text-ink tracking-tight mb-3">
+          <Link to={`/events/${id}`} className="hover:text-accent transition-colors duration-200">
+            {title}
+          </Link>
+        </h3>
+        <div className="flex items-center gap-2 font-mono text-xs text-ink-muted mb-4">
+          <Clock size={14} className="text-accent" aria-hidden="true" />
+          <span>{formattedDate} · {time}</span>
         </div>
-      )}
-
-      <Link
-        to={`/events/${id}`}
-      className="inline-flex items-center gap-1 font-body text-sm font-medium text-indigo hover:text-[--color-indigo-hover] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-indigo focus:ring-offset-1 rounded group"
-      >
-        View Details
-        <ArrowRight
-          size={14}
-          aria-hidden="true"
-          className="group-hover:translate-x-0.5 transition-transform duration-150"
-        />
-      </Link>
-    </Card>
+        <div className="flex items-center gap-2 font-mono text-xs text-ink-muted mb-4">
+          <MapPin size={14} className="text-accent" aria-hidden="true" />
+          <span>{location}</span>
+        </div>
+        <p className="text-sm font-body text-ink-muted leading-relaxed mb-6">
+          {description}
+        </p>
+        {tags && tags.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-6">
+            {tags.map((tag) => (
+              <Badge key={tag} variant="muted">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        )}
+        <Link
+          to={`/events/${id}`}
+          className="inline-flex items-center gap-1.5 font-body text-sm font-medium text-accent hover:text-accent-glow transition-colors duration-200 group"
+        >
+          View details
+          <Sparkles size={14} className="group-hover:animate-pulse transition-transform duration-300" />
+        </Link>
+      </div>
+    </article>
   );
 }

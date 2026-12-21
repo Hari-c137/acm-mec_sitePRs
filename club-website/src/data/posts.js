@@ -39,3 +39,5 @@ export const posts = [
     alt: "GitHub pull request interface",
   },
 ];
+
+export const publishedPosts = posts.filter((p) => p.status === "published");

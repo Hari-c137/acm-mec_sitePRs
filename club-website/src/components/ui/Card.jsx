@@ -1,13 +1,8 @@
-/**
- * Card — bg-paper-raised with rule border, hover-lift transition.
- * Elevation comes from border-first, then shadow-sm → shadow-md on hover.
- */
-export default function Card({ children, className = "", ...props }) {
+export default function Card({ className = "", children, padded = true }) {
+  const paddedCls = padded ? "p-6" : "";
+  const cls = className ? ` ${className}` : "";
   return (
-    <div
-      className={`bg-paper-raised border border-rule rounded-md p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 ${className}`}
-      {...props}
-    >
+    <div className={`bg-bg-surface border border-rule rounded-xl card-lift ${paddedCls}${cls}`}>
       {children}
     </div>
   );

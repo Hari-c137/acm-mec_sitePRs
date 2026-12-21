@@ -1,30 +1,36 @@
-/**
- * Button — Primary and secondary variants per the Design System.
- * Ensures WCAG AAA contrast ratio in both Light and Dark modes.
- *
- * variant: "primary" | "secondary"
- * as: "button" | "a" — renders as <button> by default; pass as="a" + href for link buttons
- */
-export default function Button({
-  children,
-  variant = "primary",
-  as: Tag = "button",
-  className = "",
-  ...props
-}) {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 font-body font-medium text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo focus:ring-offset-2 cursor-pointer";
+import { forwardRef } from "react";
 
-  const variants = {
-    primary:
-      "bg-indigo text-white dark:text-[#070D17] font-semibold hover:bg-[--color-indigo-hover] hover:-translate-y-0.5 active:translate-y-0 shadow-sm",
-    secondary:
-      "border border-ink text-ink bg-transparent hover:bg-ink hover:text-paper hover:-translate-y-0.5 active:translate-y-0",
-  };
+export default forwardRef(
+  ({ className = "", variant = "primary", size = "md", asChild = false, ...props }, ref) => {
+    const Comp = asChild ? (props.as || "button") : "button";
 
-  return (
-    <Tag className={`${base} ${variants[variant]} ${className}`} {...props}>
-      {children}
-    </Tag>
-  );
-}
+    const base =
+      "inline-flex items-center justify-center gap-2 font-body font-medium rounded border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none";
+    const variants = {
+      primary:
+        "bg-accent text-bg hover:bg-accent-glow hover:text-bg border-accent shadow-[0_0_15px_rgba(45,183,229,0.3)]",
+      secondary:
+        "bg-bg-surface text-ink hover:bg-accent border-rule hover:border-accent",
+      ghost:
+        "bg-transparent text-ink-muted hover:text-accent hover:bg-bg-surface border-transparent",
+      outline:
+        "bg-transparent text-ink border-rule hover:border-accent hover:text-accent",
+    };
+    const sizes = {
+      sm: "px-3 py-1.5 text-xs",
+      md: "px-6 py-3 text-sm",
+      lg: "px-8 py-4 text-base",
+    };
+
+    const v = variants[variant] || "";
+    const s = sizes[size] || "";
+    const c = className ? ` ${className}` : "";
+    const cls = `${base} ${v} ${s}${c}`.trim();
+
+    return (
+      <Comp ref={ref} className={cls} {...props} />
+    );
+  },
+);
+
+Button.displayName = "Button";

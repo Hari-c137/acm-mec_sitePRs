@@ -2,6 +2,7 @@ import { useState, useRef, useCallback } from "react";
 import { useData } from "../context/DataContext";
 import Container from "../components/ui/Container";
 import EventCard from "../components/shared/EventCard";
+import EventTimeline from "../components/webgl/EventTimeline";
 
 const TABS = ["all", "upcoming", "past"];
 
@@ -10,7 +11,6 @@ export default function Events() {
   const [activeTab, setActiveTab] = useState("all");
   const tabRefs = useRef([]);
 
-  // Arrow key navigation for tab list (WAI-ARIA tablist pattern)
   const handleKeyDown = useCallback(
     (e, index) => {
       let nextIndex = null;
@@ -25,7 +25,7 @@ export default function Events() {
         tabRefs.current[nextIndex]?.focus();
       }
     },
-    []
+    [],
   );
 
   const filtered = events
@@ -53,12 +53,18 @@ export default function Events() {
           {siteConfig.eventsPage?.header?.heading || "What's happening"}
         </h1>
 
+        {/* WebGL timeline for upcoming events */}
+        {(activeTab === "all" || activeTab === "upcoming") && (
+          <div className="h-96 mb-12 rounded-xl border border-rule bg-bg/50 overflow-hidden">
+            <EventTimeline events={filtered} />
+          </div>
+        )}
 
         {/* Tab toggle with keyboard arrow navigation */}
         <div
           role="tablist"
           aria-label="Filter events by status"
-          className="flex gap-1 p-1 bg-paper-raised border border-rule rounded-md w-fit mb-10"
+          className="flex gap-1 p-1 bg-bg-surface border border-rule rounded-xl w-fit mb-10"
         >
           {TABS.map((tab, i) => (
             <button
@@ -71,10 +77,10 @@ export default function Events() {
               tabIndex={activeTab === tab ? 0 : -1}
               onClick={() => setActiveTab(tab)}
               onKeyDown={(e) => handleKeyDown(e, i)}
-              className={`px-4 py-1.5 rounded font-body text-sm font-medium transition-all duration-150 capitalize focus:outline-none focus:ring-2 focus:ring-indigo focus:ring-offset-1 ${
+              className={`px-4 py-2 rounded-lg font-body text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 capitalize ${
                 activeTab === tab
-                  ? "bg-indigo text-white shadow-sm"
-                  : "text-ink-muted hover:text-ink"
+                  ? "bg-accent text-bg shadow-[0_0_15px_rgba(45,183,229,0.4)]"
+                  : "text-ink-muted hover:text-ink hover:bg-bg/50"
               }`}
             >
               {tab}
@@ -95,7 +101,7 @@ export default function Events() {
               ))}
             </div>
           ) : (
-            <div className="py-16 text-center border border-rule rounded-md bg-paper-raised">
+            <div className="py-20 text-center border border-rule rounded-xl bg-bg/50">
               <p className="font-mono text-sm text-ink-muted">
                 {emptyMessages[activeTab]}
               </p>

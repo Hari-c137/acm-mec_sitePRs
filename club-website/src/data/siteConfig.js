@@ -1,200 +1,138 @@
-import rawContent from "./SITE_CONTENT.md?raw";
-
-function getSectionBlock(text, headerPattern) {
-  if (!text) return "";
-  const regex = new RegExp(`(?:^|\\n)##\\s+${headerPattern}[^\\n]*\\n([\\s\\S]*?)(?=(?:\\n##\\s+|$))`, "i");
-  const match = text.match(regex);
-  return match ? match[1] : "";
-}
-
-function getSubBlock(text, headerPattern) {
-  if (!text) return "";
-  const regex = new RegExp(`(?:^|\\n)(?:###|####)\\s+${headerPattern}[^\\n]*\\n([\\s\\S]*?)(?=(?:\\n(?:###|####)\\s+|$))`, "i");
-  const match = text.match(regex);
-  return match ? match[1] : "";
-}
-
-function extractValue(text, keyPattern, defaultValue = "") {
-  if (!text) return defaultValue;
-  const regex = new RegExp(`- \\*\\*${keyPattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\*\\*:\\s*\`([^\`]+)\``, "i");
-  const match = text.match(regex);
-  return match ? match[1].trim() : defaultValue;
-}
-
-// Extract block text per section (matching "## N. Section Header")
-const sec1Global = getSectionBlock(rawContent, "1\\. Global Site Configuration");
-const sec2Home = getSectionBlock(rawContent, "2\\. Home Page Content");
-const sec3About = getSectionBlock(rawContent, "3\\. About Page Content");
-const sec4Contact = getSectionBlock(rawContent, "4\\. Contact Page Content");
-const sec5Events = getSectionBlock(rawContent, "5\\. Events Page Content");
-const sec6Team = getSectionBlock(rawContent, "6\\. Team Page Content");
-
-// Home subsections
-const homeHero = getSubBlock(sec2Home, "Hero Section");
-const homeStats = getSubBlock(sec2Home, "Stats Bar");
-const homeUpcoming = getSubBlock(sec2Home, "Upcoming Events Section");
-const homeAboutPrev = getSubBlock(sec2Home, "About Preview Section");
-const homeCTA = getSubBlock(sec2Home, "Call to Action");
-
-// About subsections
-const aboutHeader = getSubBlock(sec3About, "Header Section");
-const aboutPillarsSec = getSubBlock(sec3About, "What We Do");
-const pillar1 = getSubBlock(sec3About, "Pillar 1: Workshops");
-const pillar2 = getSubBlock(sec3About, "Pillar 2: Hackathons");
-const pillar3 = getSubBlock(sec3About, "Pillar 3: Open-Source Projects");
-const pillar4 = getSubBlock(sec3About, "Pillar 4: Peer Mentorship");
-const aboutWhyJoin = getSubBlock(sec3About, "Why Join Section");
-const aboutFounding = getSubBlock(sec3About, "Founding History Card");
-
-// Contact subsections
-const contactHeader = getSubBlock(sec4Contact, "Header Section");
-const contactEmailCard = getSubBlock(sec4Contact, "Email Card");
-const contactSocialsCard = getSubBlock(sec4Contact, "Socials Card");
-
-// Events subsections
-const eventsHeader = getSubBlock(sec5Events, "Header Section");
-const eventsEmpty = getSubBlock(sec5Events, "Empty State Messages");
-
-// Team subsections
-const teamHeader = getSubBlock(sec6Team, "Header Section");
-
 export const siteConfig = {
-  // Section 1
-  clubName: extractValue(sec1Global, "Club Name", "ACM MEC"),
-  tagline: extractValue(sec1Global, "Tagline", "Compute.Create.Connect"),
-  description: extractValue(
-    sec1Global,
-    "Description",
-    "A student run community of builders and curious minds who learn by making things together. We run workshops, hackathons, and open-source projects — all powered by people who like to build."
-  ),
-  email: extractValue(sec1Global, "Contact Email", "acmstudentchapter.mec@gmail.com"),
-  foundingYear: parseInt(extractValue(sec1Global, "Founding Year", "2026"), 10) || 2026,
+  clubName: "ACM MEC",
+  tagline: "Compute.Create.Connect",
+  description:
+    "A student run community of builders and curious minds who learn by making things together. We run workshops, hackathons, and open-source projects — all powered by people who like to build.",
+  email: "acmstudentchapter.mec@gmail.com",
+  foundingYear: 2026,
   socials: {
-    github: extractValue(sec1Global, "GitHub URL", "https://github.com/acm-mec"),
-    instagram: extractValue(sec1Global, "Instagram URL", "https://instagram.com/acm.mec"),
-    linkedin: extractValue(sec1Global, "LinkedIn URL", "https://linkedin.com/company/acm-mec"),
-    discord: extractValue(sec1Global, "Discord Invite URL", "https://discord.gg/acmmec"),
+    github: "https://github.com/acm-mec",
+    instagram: "https://instagram.com/acm.mec",
+    linkedin: "https://linkedin.com/company/acm-mec",
+    discord: "https://discord.gg/acmmec",
   },
-
-  // Section 2: Home
   home: {
     hero: {
-      badgeCollegeName: extractValue(homeHero, "Badge College Name", "Model Engineering College"),
-      primaryButton: extractValue(homeHero, "Primary Action Button", "Join the Club"),
-      secondaryButton: extractValue(homeHero, "Secondary Action Button", "View Events"),
+      badgeCollegeName: "Model Engineering College",
+      primaryButton: "Join the Club",
+      secondaryButton: "View Events",
     },
     stats: {
-      membersLabel: extractValue(homeStats, "Members Stat Label", "Active Members"),
-      eventsLabel: extractValue(homeStats, "Events Stat Label", "Events Hosted"),
-      yearsLabel: extractValue(homeStats, "Years Stat Label", "Years Running"),
+      membersLabel: "Active Members",
+      eventsLabel: "Events Hosted",
+      yearsLabel: "Years Running",
     },
     upcomingEvents: {
-      title: extractValue(homeUpcoming, "Section Title", "Upcoming Events"),
-      subtitle: extractValue(homeUpcoming, "Section Subtitle", "What we're running next. All are open to any student."),
-      emptyText: extractValue(homeUpcoming, "Empty State Text", "No upcoming events right now — check back soon."),
-      viewAllText: extractValue(homeUpcoming, "View All Link Text", "View All Events"),
+      title: "Upcoming Events",
+      subtitle: "What we're running next. All are open to any student.",
+      emptyText: "No upcoming events right now — check back soon.",
+      viewAllText: "View All Events",
     },
     aboutPreview: {
-      badge: extractValue(homeAboutPrev, "Category Badge", "About the Club"),
-      heading: extractValue(homeAboutPrev, "Section Heading", "We build things. Together."),
-      paragraph1: extractValue(homeAboutPrev, "Paragraph 1"),
-      paragraph2: extractValue(homeAboutPrev, "Paragraph 2"),
-      learnMoreText: extractValue(homeAboutPrev, "Learn More Link Text", "Learn more about us"),
+      badge: "About the Club",
+      heading: "We build things. Together.",
+      paragraph1:
+        "ACM MEC is the official student chapter of the Association for Computing Machinery at Government Model Engineering College, connecting students to a global computing community through hackathons, workshops, and hands-on learning that bridge classroom knowledge with real-world skill.",
+      paragraph2:
+        "We're open to everyone. You don't need a CS background, a GitHub profile, or a startup idea. You just need to show up.",
+      learnMoreText: "Learn more about us",
     },
     cta: {
-      heading: extractValue(homeCTA, "Banner Heading", "Ready to build with us?"),
-      subtitle: extractValue(homeCTA, "Banner Subtitle", "Join a community that ships things. We'd love to have you."),
-      buttonText: extractValue(homeCTA, "Banner Button Text", "Get in Touch"),
+      heading: "Ready to build with us?",
+      subtitle: "Join a community that ships things. We'd love to have you.",
+      buttonText: "Get in Touch",
     },
   },
-
-  // Section 3: About
   about: {
     header: {
-      badge: extractValue(aboutHeader, "Category Label", "About"),
-      heading: extractValue(aboutHeader, "Main Heading", "Who we are"),
-      paragraph1: extractValue(aboutHeader, "Paragraph 1"),
-      paragraph2: extractValue(aboutHeader, "Paragraph 2"),
-      paragraph3: extractValue(aboutHeader, "Paragraph 3"),
+      badge: "About",
+      heading: "Who we are",
+      paragraph1:
+        "ACM MEC is the student chapter of the Association for Computing Machinery (ACM) at Government Model Engineering College, connecting us to the world's largest educational and scientific computing society, with nearly 1,00,000 members from more than 180 countries.",
+      paragraph2:
+        "Through this affiliation, ACM MEC members gain access to a global network offering opportunities for life-long learning, career development, and professional networking, as well as international conferences, publications, and technical communities spanning every major domain of computing. As a chapter, we bring this global reach to campus through hackathons that challenge students to build real solutions under time pressure, workshops on tools and domains beyond the regular curriculum, and hands-on sessions coding drives, project clinics, and peer-learning circles that turn theoretical concepts into practical skill.",
+      paragraph3:
+        "Membership is open to any student at the college. We've had members from CSE, IT, ECE, Mechanical, and even Civil. The only prerequisite is curiosity.",
     },
     pillarsSection: {
-      title: extractValue(aboutPillarsSec, "Section Title", "What we do"),
-      subtitle: extractValue(aboutPillarsSec, "Section Subtitle", "Four pillars that form the backbone of everything we run."),
+      title: "What we do",
+      subtitle: "Four pillars that form the backbone of everything we run.",
     },
     pillars: [
       {
         id: "workshops",
-        title: extractValue(pillar1, "Title", "Workshops"),
-        description: extractValue(pillar1, "Description"),
+        title: "Workshops",
+        description:
+          "Hands-on sessions that take you beyond the syllabus, from the tools shaping the industry to the concepts your coursework never has time for. Walk in curious, walk out capable.",
       },
       {
         id: "hackathons",
-        title: extractValue(pillar2, "Title", "Hackathons"),
-        description: extractValue(pillar2, "Description"),
+        title: "Hackathons",
+        description:
+          "Where ideas meet deadlines. Build something real, ship it fast, and discover what you're capable of when the clock's running and the team's got your back. The best project demos we've seen started as bad ideas at 2 AM.",
       },
       {
         id: "projects",
-        title: extractValue(pillar3, "Title", "Open-Source Projects"),
-        description: extractValue(pillar3, "Description"),
+        title: "Open-Source Projects",
+        description:
+          "Contribute to real codebases, work alongside other builders, and see your name in commit history that actually matters. This is where classroom code becomes real code.",
       },
       {
         id: "mentorship",
-        title: extractValue(pillar4, "Title", "Peer Mentorship"),
-        description: extractValue(pillar4, "Description"),
+        title: "Peer Mentorship",
+        description:
+          "Senior members pair with juniors for study sessions, code reviews, and project feedback. If you're stuck, there's always someone who's been stuck in the same place.",
       },
     ],
     whyJoin: {
-      title: extractValue(aboutWhyJoin, "Section Title", "Why join?"),
-      subtitle: extractValue(aboutWhyJoin, "Section Subtitle", "The practical case for spending time here."),
+      title: "Why join?",
+      subtitle: "The practical case for spending time here.",
       benefits: [
-        extractValue(aboutWhyJoin, "Benefit 1"),
-        extractValue(aboutWhyJoin, "Benefit 2"),
-        extractValue(aboutWhyJoin, "Benefit 3"),
-        extractValue(aboutWhyJoin, "Benefit 4"),
-      ].filter(Boolean),
+        "Hands-on experience that goes beyond textbooks",
+        "A community, not just a club",
+        "A gateway to top-tier companies",
+        "Access a network of alumni in software, research, and startups.",
+      ],
     },
     founding: {
-      header: extractValue(aboutFounding, "Card Header", "Established 2026"),
-      description: extractValue(aboutFounding, "Card Description"),
+      header: "Established 2026",
+      description:
+        "The club was founded in 2026 by a group of students who felt that the gap between classroom theory and practical software development was too wide and too consequential to ignore. The founding principle — the best way to learn to build software is to build software.",
     },
   },
-
-  // Section 4: Contact
   contact: {
     header: {
-      badge: extractValue(contactHeader, "Category Label", "Contact"),
-      heading: extractValue(contactHeader, "Main Heading", "Get in touch"),
-      description: extractValue(contactHeader, "Description"),
+      badge: "Contact",
+      heading: "Get in touch",
+      description:
+        "Whether you want to join, collaborate, or just ask a question — we're easy to reach.",
     },
     emailCard: {
-      heading: extractValue(contactEmailCard, "Card Heading", "Email us"),
-      description: extractValue(contactEmailCard, "Card Description"),
+      heading: "Email us",
+      description:
+        "The best way to reach us for membership inquiries, event questions, or partnership opportunities.",
     },
     socialsCard: {
-      heading: extractValue(contactSocialsCard, "Card Heading", "Find us online"),
+      heading: "Find us online",
     },
   },
-
-  // Section 5: Events
   eventsPage: {
     header: {
-      badge: extractValue(eventsHeader, "Category Label", "Events"),
-      heading: extractValue(eventsHeader, "Main Heading", "What's happening"),
+      badge: "Events",
+      heading: "What's happening",
     },
     emptyMessages: {
-      all: extractValue(eventsEmpty, "All Tab Empty", "No events yet. Check back soon!"),
-      upcoming: extractValue(eventsEmpty, "Upcoming Tab Empty", "No upcoming events right now — check back soon!"),
-      past: extractValue(eventsEmpty, "Past Tab Empty", "No past events yet. Stay tuned."),
+      all: "No events yet. Check back soon!",
+      upcoming: "No upcoming events right now — check back soon!",
+      past: "No past events yet. Stay tuned.",
     },
   },
-
-  // Section 6: Team
   teamPage: {
     header: {
-      badge: extractValue(teamHeader, "Category Label", "Team"),
-      heading: extractValue(teamHeader, "Main Heading", "The people behind it"),
-      description: extractValue(teamHeader, "Description"),
+      badge: "Team",
+      heading: "The people behind it",
+      description:
+        "Our core team stays lean by design. Everyone mentors, everyone builds, learning from each other as much as leading.",
     },
   },
 };
-

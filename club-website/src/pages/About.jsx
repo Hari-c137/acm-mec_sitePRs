@@ -2,6 +2,7 @@ import { Code2, Zap, GitBranch, Users, CheckCircle2 } from "lucide-react";
 import { useData } from "../context/DataContext";
 import Container from "../components/ui/Container";
 import SectionHeading from "../components/ui/SectionHeading";
+import ParticleNetwork from "../components/webgl/ParticleNetwork";
 
 const pillarIcons = [Code2, Zap, GitBranch, Users];
 
@@ -21,26 +22,10 @@ export default function About() {
         icon: pillarIcons[idx % pillarIcons.length],
       }))
     : [
-        {
-          icon: Code2,
-          title: "Workshops",
-          description: "Hands-on sessions...",
-        },
-        {
-          icon: Zap,
-          title: "Hackathons",
-          description: "Semester-flagship...",
-        },
-        {
-          icon: GitBranch,
-          title: "Open-Source Projects",
-          description: "Club-maintained...",
-        },
-        {
-          icon: Users,
-          title: "Peer Mentorship",
-          description: "Senior members...",
-        },
+        { icon: Code2, title: "Workshops", description: "Hands-on sessions..." },
+        { icon: Zap, title: "Hackathons", description: "Semester-flagship..." },
+        { icon: GitBranch, title: "Open-Source Projects", description: "Club-maintained..." },
+        { icon: Users, title: "Peer Mentorship", description: "Senior members..." },
       ];
 
   const benefits = siteConfig.about?.whyJoin?.benefits?.length
@@ -49,16 +34,16 @@ export default function About() {
 
   return (
     <>
-      {/* ── Page header ── */}
-      <section className="py-16 md:py-24 border-b border-rule bg-transparent">
-        <Container>
+      <section className="py-20 md:py-32 border-b border-rule relative overflow-hidden">
+        <ParticleNetwork pointCount={60} className="absolute inset-0 z-0 opacity-30" />
+        <Container className="relative z-10">
           <p className="font-mono text-xs text-ink-muted uppercase tracking-widest mb-4">
             {siteConfig.about?.header?.badge || "About"}
           </p>
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-ink tracking-tight leading-[1.08] mb-6 max-w-2xl">
+          <h1 className="text-5xl md:text-7xl font-display font-bold text-ink tracking-tight leading-[1.08] mb-8 max-w-3xl">
             {siteConfig.about?.header?.heading || "Who we are"}
           </h1>
-          <div className="max-w-2xl space-y-4">
+          <div className="max-w-2xl space-y-6">
             {siteConfig.about?.header?.paragraph1 && (
               <p className="text-base font-body text-ink-muted leading-relaxed">
                 {siteConfig.about.header.paragraph1}
@@ -79,7 +64,7 @@ export default function About() {
       </section>
 
       {/* ── What we do ── */}
-      <section className="py-16 md:py-24 bg-paper-raised/40 border-b border-rule">
+      <section className="py-16 md:py-24 bg-bg-surface/40 border-b border-rule">
         <Container>
           <SectionHeading
             title={siteConfig.about?.pillarsSection?.title || "What we do"}
@@ -89,12 +74,13 @@ export default function About() {
             {pillars.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="bg-paper/50 border border-rule rounded-md p-6 hover:shadow-md hover:-translate-y-0.5 hover:border-indigo transition-all duration-150"
+                className="border border-rule rounded-xl p-8 card-lift group relative overflow-hidden"
               >
-                <div className="w-10 h-10 rounded bg-indigo/10 flex items-center justify-center mb-4">
-                  <Icon size={20} className="text-indigo" aria-hidden="true" />
+                <div className="absolute top-0 right-0 w-1 h-full bg-accent scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top" />
+                <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-6">
+                  <Icon size={20} className="text-accent" aria-hidden="true" />
                 </div>
-                <h3 className="text-xl font-display font-semibold text-ink mb-2">
+                <h3 className="text-xl font-display font-semibold text-ink mb-3">
                   {title}
                 </h3>
                 <p className="text-base font-body text-ink-muted leading-relaxed">
@@ -107,7 +93,7 @@ export default function About() {
       </section>
 
       {/* ── Why join ── */}
-      <section className="py-16 md:py-24 bg-transparent border-b border-rule">
+      <section className="py-16 md:py-24 border-b border-rule">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div>
@@ -115,11 +101,11 @@ export default function About() {
                 title={siteConfig.about?.whyJoin?.title || "Why join?"}
                 subtitle={siteConfig.about?.whyJoin?.subtitle || "The practical case for spending time here."}
               />
-              <ul className="space-y-4">
-                {benefits.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-3">
+              <ul className="space-y-5">
+                {benefits.map((benefit, _idx) => (
+                  <li key={benefit} className="flex items-start gap-4 reveal reveal-delay-100">
                     <CheckCircle2
-                      size={18}
+                      size={20}
                       className="text-signal flex-shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
@@ -132,14 +118,14 @@ export default function About() {
             </div>
 
             {/* Founding blurb */}
-            <div className="bg-paper-raised/50 border border-rule rounded-md p-6">
+            <div className="border border-rule rounded-xl p-8 bg-bg-surface/50">
               <p className="font-mono text-xs text-ink-muted uppercase tracking-widest mb-3">
                 {siteConfig.about?.founding?.header || `Established ${siteConfig.foundingYear}`}
               </p>
-              <p className="text-base font-body text-ink-muted leading-relaxed">
+              <p className="text-base font-body text-ink-muted leading-relaxed mb-6">
                 {siteConfig.about?.founding?.description || `The club was founded in ${siteConfig.foundingYear}...`}
               </p>
-              <div className="mt-4 pt-4 border-t border-rule">
+              <div className="pt-6 border-t border-rule">
                 <p className="font-mono text-xs text-ink-muted">
                   {new Date().getFullYear() - siteConfig.foundingYear} years and counting.
                 </p>
@@ -151,4 +137,3 @@ export default function About() {
     </>
   );
 }
-

@@ -1,11 +1,10 @@
 import { createContext, useContext, useState, useEffect } from "react";
 
 const ThemeContext = createContext(null);
-const STORAGE_KEY = "acm-theme";
 
 function getInitialTheme() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem("acm-theme");
     if (stored === "dark" || stored === "light") return stored;
     return "dark";
   } catch {
@@ -19,7 +18,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     try {
-      localStorage.setItem(STORAGE_KEY, theme);
+      localStorage.setItem("acm-theme", theme);
     } catch {}
   }, [theme]);
 
